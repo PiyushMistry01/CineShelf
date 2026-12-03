@@ -22,8 +22,8 @@ export default function Header() {
         </div>
 
         <div className="flex gap-4 items-center">
-            <p className="text-sm font-medium px-3.5 py-1.5 rounded-full bg-zinc-800 text-zinc-200 border border-zinc-800">Saved in Watchlist: <span className="text-violet-500 font-semibold">{totalSaved}</span></p>
-            <button onClick={handleLogout} className="h-6 w-20 bg-violet-500 font-semibold rounded-2xl text-zinc-100 text-sm hover:bg-violet-400 transition">Log out</button>
+            <p className="text-sm font-medium px-3.5 py-1.5 rounded-xl bg-zinc-800 text-zinc-200 border border-zinc-800">Saved in Watchlist: <span className="text-violet-500 font-semibold">{totalSaved}</span></p>
+            <button onClick={handleLogout} className="h-6 w-20 bg-violet-500 font-semibold rounded-lg text-zinc-100 text-sm hover:bg-violet-400 transition">Log out</button>
         </div>
 
     </header>
