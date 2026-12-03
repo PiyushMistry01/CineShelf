@@ -8,9 +8,34 @@ import authRoutes from "./routes/authRoutes.js"
 const app = express()
 const port = Number(process.env.PORT) || 5000
 
+const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
+  .split(",")
+  .map((origin) => {
+    const trimmed = origin.trim()
+    const mdMatch = trimmed.match(/\((https?:\/\/[^)]+)\)/)
+    return (mdMatch?.[1] ?? trimmed).replace(/\/+$/, "")
+  })
+  .filter(Boolean)
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: (origin, callback) => {
+      // Non-browser requests (Postman / curl) mein origin undefined ho sakta hai
+      if (!origin) return callback(null, true)
+
+      const cleanedOrigin = origin.replace(/\/+$/, "")
+      const isAllowed =
+        allowedOrigins.includes(cleanedOrigin) ||
+        /^https:\/\/[a-z0-9-]+-piyush-mistry69s-projects\.vercel\.app$/i.test(
+          cleanedOrigin
+        )
+
+      if (isAllowed) {
+        return callback(null, true)
+      }
+
+      return callback(new Error("Not allowed by CORS"))
+    },
   })
 )
 app.use(express.json())
