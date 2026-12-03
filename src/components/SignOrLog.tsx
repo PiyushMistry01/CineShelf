@@ -95,7 +95,7 @@ export default function SignOrLog() {
   }
 
   return (
-    <div className="flex items-center justify-center w-full max-w-[340px] sm:max-w-2xl sm:h-120 rounded-2xl sm:mt-15 p-3 sm:p-0 bg-zinc-700/90 mx-auto">
+    <div className="flex items-center justify-center w-full max-w-[340px] sm:max-w-2xl sm:h-120 rounded-2xl p-3 sm:p-0 bg-zinc-700/90 mx-auto">
       <form
         onSubmit={handleSubmit}
         className="flex flex-col w-full max-w-[310px] sm:w-150 sm:max-w-none sm:h-100 p-3.5 sm:p-0 bg-zinc-800 rounded-2xl border-3 border-violet-500 sm:hover:h-102 sm:hover:w-152 transition-all duration-300 ease-in-out"
