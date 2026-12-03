@@ -12,8 +12,10 @@ function AppLayout() {
 
   return (
     <div
-      className={`relative min-h-screen text-zinc-200 py-8 px-4 sm:px-6 overflow-hidden ${
-        isAuthPage ? "bg-black" : "bg-zinc-900"
+      className={`relative text-zinc-200 px-4 sm:px-6 ${
+        isAuthPage
+          ? "h-dvh overflow-hidden bg-black py-3 sm:py-8 flex items-center justify-center"
+          : "min-h-screen overflow-hidden bg-zinc-900 py-8"
       }`}
     >
       {isAuthPage && (
@@ -27,7 +29,7 @@ function AppLayout() {
         </div>
       )}
 
-      <div className="relative z-10 max-w-6xl mx-auto">
+      <div className={`relative z-10 max-w-6xl mx-auto ${isAuthPage ? "w-full" : ""}`}>
         {!isAuthPage && <Header />}
         <main>
           <Routes>

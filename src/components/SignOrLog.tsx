@@ -5,7 +5,7 @@ import { loginUserApi, signupUserApi } from "../api/authApi"
 import { saveStoredUser } from "../utils/authUser"
 
 const INPUT_CLASS =
-  "h-10 w-80 border-2 border-violet-400 rounded-xl p-2 focus:outline-none focus:border-violet-600"
+  "h-10 w-full max-w-80 border-2 border-violet-400 rounded-xl p-2 text-sm focus:outline-none focus:border-violet-600"
 
 type AuthUserResponse = {
   id?: string
@@ -95,20 +95,20 @@ export default function SignOrLog() {
   }
 
   return (
-    <div className="flex items-center justify-center h-120 rounded-2xl mt-15 bg-zinc-700 max-w-2xl mx-auto">
+    <div className="flex items-center justify-center w-full max-w-[340px] sm:max-w-2xl sm:h-120 rounded-2xl sm:mt-15 p-3 sm:p-0 bg-zinc-700/90 mx-auto">
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col h-100 w-150 bg-zinc-800 rounded-2xl border-3 border-violet-500 hover:h-102 hover:w-152 transition-all duration-300 ease-in-out"
+        className="flex flex-col w-full max-w-[310px] sm:w-150 sm:max-w-none sm:h-100 p-3.5 sm:p-0 bg-zinc-800 rounded-2xl border-3 border-violet-500 sm:hover:h-102 sm:hover:w-152 transition-all duration-300 ease-in-out"
       >
-        <h1 className="mx-3 mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-violet-500">
+        <h1 className="sm:mx-3 sm:mt-2 text-xl sm:text-3xl font-bold tracking-tight text-violet-500">
           CineShelf
         </h1>
-        <p className="mx-3 text-zinc-300">{subtitle}</p>
-        <h2 className="mx-3 mt-4 text-center text-2xl font-bold text-violet-500">
+        <p className="sm:mx-3 text-xs sm:text-base text-zinc-300">{subtitle}</p>
+        <h2 className="sm:mx-3 mt-3 sm:mt-4 text-center text-xl sm:text-2xl font-bold text-violet-500">
           {heading}
         </h2>
 
-        <div className="flex flex-col items-center justify-center gap-3 mt-3">
+        <div className="flex flex-col items-center justify-center gap-2.5 sm:gap-3 mt-3">
           <input
             type="text"
             placeholder={usernamePlaceholder}
@@ -125,13 +125,15 @@ export default function SignOrLog() {
           />
 
           {errorMsg && (
-            <p className="text-sm text-rose-400 font-medium">{errorMsg}</p>
+            <p className="text-xs sm:text-sm text-rose-400 font-medium text-center">
+              {errorMsg}
+            </p>
           )}
 
           <button
             type="submit"
             disabled={disabled}
-            className={`h-8 px-4 font-semibold rounded-xl ${
+            className={`h-8 px-4 text-sm font-semibold rounded-xl ${
               disabled
                 ? "bg-zinc-800 text-zinc-200/50 border border-zinc-200/50 cursor-not-allowed"
                 : "bg-violet-600 hover:bg-violet-500 transition"
@@ -143,12 +145,12 @@ export default function SignOrLog() {
           <button
             type="button"
             onClick={handleToggleMode}
-            className="text-zinc-300 hover:text-zinc-400 transition"
+            className="text-xs sm:text-sm text-zinc-300 hover:text-zinc-400 transition"
           >
             {switchText}
           </button>
 
-          <h2 className="text-xl text-violet-500 font-semibold">
+          <h2 className="text-base sm:text-xl text-violet-500 font-semibold text-center">
             Eat • Watch Cinema • Sleep
           </h2>
         </div>
